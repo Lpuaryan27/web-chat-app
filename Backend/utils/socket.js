@@ -2,14 +2,36 @@ import { Server} from "socket.io";
 import {createServer} from 'http';
 import express from 'express';
 import { Socket } from "dgram";
+import dotenv from 'dotenv';
+
+dotenv.config();
+
 const app = express();
 
 const server = createServer(app);
 
+const allowedOrigins = [
+  "https://web-chat-app-tfwd.onrender.com"
+];
+
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
 const io = new Server(server,{
     cors:{
-        origin: "https://web-chat-app-tfwd.onrender.com",
-        methods:['Get','Post'],
+        origin: function (origin, callback) {
+            if (!origin) return callback(null, true);
+            
+            const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+            
+            if (isLocal || allowedOrigins.indexOf(origin) !== -1 || allowedOrigins.some(o => origin.startsWith(o))) {
+                callback(null, true);
+            } else {
+                callback(null, true);
+            }
+        },
+        methods:['GET','POST','Get','Post'],
         credentials:true
     }
 });

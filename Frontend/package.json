@@ -27,7 +27,8 @@
     "tsparticles": "^3.8.0",
     "typewriter-effect": "^2.21.0",
     "use-sound": "^4.0.3",
-    "uuid": "^11.0.5"
+    "uuid": "^11.0.5",
+    "web-chat-app": "file:.."
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

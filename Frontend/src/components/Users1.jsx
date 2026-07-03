@@ -17,10 +17,11 @@ import { useTheme } from "../hooks/ThemHook";
 import { motion } from "framer-motion";
 // import { acceptConnection } from '../../../Backend/controllers/user.controllers';
 import { MessageSquareText } from "lucide-react";
+import { BASE_URL } from '../config';
 
 export default function Users1() {
-  const USER_API_END_POINT = 'https://webchat-backend-658o.onrender.com/user';
-  const Notification_API_END_POINT = 'https://webchat-backend-658o.onrender.com/notification';
+  const USER_API_END_POINT = `${BASE_URL}/user`;
+  const Notification_API_END_POINT = `${BASE_URL}/notification`;
 
   const token = localStorage.getItem("token");
 
@@ -99,7 +100,7 @@ export default function Users1() {
         setLoggedInUser(response.data.user);
         // console.log('User connections:', response.data.user.connections);
 
-        setConnectionList(response.data.user || []);
+        setConnectionList(response.data.user.connections || []);
 
         setFilteredConnections(response.data.user.connections || []);
       } catch (err) {

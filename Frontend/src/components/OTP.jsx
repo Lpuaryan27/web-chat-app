@@ -2,10 +2,11 @@ import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { BASE_URL } from '../config';
 export default function OTP() {
   const navigate  = useNavigate();
   const [otp, setOtp] = useState({ otp1: '', otp2: '', otp3: '', otp4: '' });
-  const USER_API_END_POINT = 'https://webchat-backend-658o.onrender.com/user';
+  const USER_API_END_POINT = `${BASE_URL}/user`;
   const inputRefs = {
     otp1: useRef(null),
     otp2: useRef(null),

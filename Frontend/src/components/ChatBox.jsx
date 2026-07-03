@@ -8,6 +8,7 @@ import useSound from "use-sound";
 import { motion } from "framer-motion";
 import { useTheme } from "../hooks/ThemHook";
 import { decode } from "shared-huffman";
+import { BASE_URL } from "../config";
 
 // import Picker from '@emoji-mart/react';
 // import data from '@emoji-mart/data';
@@ -24,7 +25,7 @@ export default function ChatBox() {
   const typingTimeoutRef = useRef(null);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
-  const USER_API_END_POINT = "https://webchat-backend-658o.onrender.com/message";
+  const USER_API_END_POINT = `${BASE_URL}/message`;
   const { isDarkMode } = useTheme();
   const [playSound] = useSound("/sound.mp3", { volume: 1 });
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
@@ -39,7 +40,7 @@ export default function ChatBox() {
 
   const socketRef = useRef(null);
   useEffect(() => {
-    socketRef.current = io("https://webchat-backend-658o.onrender.com", {
+    socketRef.current = io(BASE_URL, {
       withCredentials: true,
       query: { userId: logUser._id },
       auth: { token },
@@ -85,7 +86,7 @@ export default function ChatBox() {
     const fetchUser = async () => {
       try {
         const response = await axios.get(
-          `https://webchat-backend-658o.onrender.com/user/getDetails/${id}`,
+          `${BASE_URL}/user/getDetails/${id}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -102,7 +103,7 @@ export default function ChatBox() {
     const chatUserInfo = async () => {
       try {
         const res = await axios.get(
-          `https://webchat-backend-658o.onrender.com/user/getDetails/${connectionId}`,
+          `${BASE_URL}/user/getDetails/${connectionId}`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }

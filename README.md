@@ -28,50 +28,39 @@ _Instant messaging, secure authentication, robust profiles, and a beautiful, res
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Local Development)
 
 ### Prerequisites
 
-- **Node.js** (v16+)
-- **MongoDB** (local or Atlas cloud)
+- **Node.js** (v18+)
+- **MongoDB** (Ensure MongoDB is running locally or you have a remote Atlas URI)
 
-### 1. Clone the Repository
+### 1. Install Dependencies & Setup Environments
 
-```bash
-git clone https://github.com/mayur777-ui/Web-chat-app.git
-cd Web-chat-app
-```
-
-### 2. Configure Environment
-
-Inside `/Backend`, create a `.env` file:
-
-```
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-```
-
-### 3. Install & Run
-
-#### Backend
+Run the following command at the root of the project. This will automatically copy `.env.example` templates to `.env` files for both Backend and Frontend, and install all dependencies:
 
 ```bash
-cd Backend
-npm install
-npm start
+npm run install-all
 ```
 
-#### Frontend
+### 2. Configure MongoDB
+
+If you are not using a default local MongoDB connection (`mongodb://127.0.0.1:27017/webchat`), open `Backend/.env` and update the `Mongo_URI` line:
+
+```
+Mongo_URI=your_mongodb_connection_string
+```
+
+### 3. Start Frontend & Backend Concurrently
+
+To start both the Frontend development server and Backend server with a single command, run:
 
 ```bash
-cd ../Frontend
-npm install
-npm start
+npm run dev
 ```
 
-- Frontend: [http://localhost:3000](http://localhost:3000)
-- Backend: [http://localhost:5000](http://localhost:5000) (API)
+- **Frontend App**: [http://localhost:5173](http://localhost:5173)
+- **Backend API & Sockets**: [http://localhost:3000](http://localhost:3000)
 
 ---
 

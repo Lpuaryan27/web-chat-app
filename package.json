@@ -1,0 +1,17 @@
+{
+  "name": "web-chat-app",
+  "version": "1.0.0",
+  "description": "Web Chat App local runner",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node setup.js",
+    "setup": "node setup.js",
+    "install-all": "npm install && npm install --prefix Backend && npm install --prefix Frontend",
+    "dev-backend": "npm run dev --prefix Backend",
+    "dev-frontend": "npm run dev --prefix Frontend",
+    "dev": "concurrently \"npm run dev-backend\" \"npm run dev-frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

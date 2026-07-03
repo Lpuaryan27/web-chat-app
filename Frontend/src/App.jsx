@@ -13,7 +13,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import OTP from './components/OTP.jsx';
 import ResetPassword from './components/ResetPassword';
 
-const clientID = "364301647683-pjarv54flf93in9c7hd25e4qlqugd982.apps.googleusercontent.com";
+const clientID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "364301647683-pjarv54flf93in9c7hd25e4qlqugd982.apps.googleusercontent.com";
 let Routeapp = createBrowserRouter([
   {
     path: '/',
